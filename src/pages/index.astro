@@ -76,14 +76,14 @@ const work = [
     >Skip to content</a
   >
 
-  <header class="no-print fixed inset-x-0 top-0 z-50 border-b hairline bg-ink">
+  <header class="site-header no-print fixed inset-x-0 top-0 z-50 border-b hairline bg-ink">
     <div class="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-5 md:px-10">
       <a href="#intro" class="font-mono text-[11px] uppercase tracking-[0.22em] text-paper">
         Siben Nayak
       </a>
       <div class="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-        <span class="num hidden sm:inline"><span data-counter>01</span> / 07</span>
-        <a href="/resume" class="transition-colors hover:text-paper">Resume ↗</a>
+        <span class="num hidden sm:inline"><span data-counter class="inline-block">01</span> / 07</span>
+        <a href="/resume" class="u-line transition-colors hover:text-paper">Resume ↗</a>
       </div>
     </div>
   </header>
@@ -132,22 +132,22 @@ const work = [
             ><span class="text-muted" style="--delay: 160ms">Nayak</span></span
           >
         </h1>
-        <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-muted md:text-xl">
+        <p class="hero-fade mt-8 max-w-[48ch] text-lg leading-relaxed text-muted md:text-xl" style="--delay: 320ms">
           {profile.headline}. {profile.focus}
         </p>
-        <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+        <p class="hero-fade mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-faint" style="--delay: 420ms">
           {profile.location}
         </p>
       </div>
 
-      <div class="mx-auto flex w-full max-w-[1280px] flex-wrap items-end justify-between gap-6 lg:pr-24">
+      <div class="hero-fade mx-auto flex w-full max-w-[1280px] flex-wrap items-end justify-between gap-6 lg:pr-24" style="--delay: 540ms">
         <ul class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em]">
           {
             links.map((link) => (
               <li>
                 <a
                   href={link.href}
-                  class="text-muted underline decoration-white/20 transition-colors hover:text-paper hover:decoration-signal"
+                  class="u-line text-muted transition-colors hover:text-paper"
                   target={link.href.startsWith('http') ? '_blank' : undefined}
                   rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
                 >
@@ -162,10 +162,7 @@ const work = [
           class="group flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-faint transition-colors hover:text-paper"
         >
           Next slide
-          <span
-            class="inline-block transition-transform group-hover:translate-y-1" aria-hidden="true"
-            >↓</span
-          >
+          <span class="cue-arrow inline-block" aria-hidden="true">↓</span>
         </a>
       </div>
     </section>
@@ -175,12 +172,13 @@ const work = [
       id="about"
       data-slide="2"
       aria-labelledby="about-title"
-      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+      class="relative overflow-hidden border-b hairline px-5 py-24 md:px-10 md:py-32"
     >
-      <div class="mx-auto grid w-full max-w-[1280px] gap-12 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:pr-24">
+      <span class="slide-numeral pointer-events-none absolute right-2 top-8 z-0 hidden select-none text-[clamp(6rem,12vw,11rem)] md:block" data-parallax aria-hidden="true">02</span>
+      <div class="relative z-10 mx-auto grid w-full max-w-[1280px] gap-12 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:pr-24">
         <h2
           id="about-title"
-          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+          class="section-title reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
         >
           About
         </h2>
@@ -188,10 +186,10 @@ const work = [
           <p class="reveal text-xl leading-relaxed md:text-2xl">
             {profile.summary}
           </p>
-          <p class="reveal mt-8 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+          <p class="reveal mt-8 font-mono text-[10px] uppercase tracking-[0.18em] text-faint" style="--d: 90ms">
             15+ years · 4 patents · Bengaluru · M.Tech Data Science (ongoing)
           </p>
-          <div class="reveal mt-12 border hairline p-6 md:p-8">
+          <div class="focus-box reveal mt-12 border hairline p-6 md:p-8" style="--d: 180ms">
             <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">Focus</h3>
             <p class="mt-4 leading-relaxed text-muted">{profile.focus}</p>
           </div>
@@ -204,12 +202,13 @@ const work = [
       id="career"
       data-slide="3"
       aria-labelledby="career-title"
-      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+      class="relative overflow-hidden border-b hairline px-5 py-24 md:px-10 md:py-32"
     >
-      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+      <span class="slide-numeral pointer-events-none absolute right-2 top-8 z-0 hidden select-none text-[clamp(6rem,12vw,11rem)] md:block" data-parallax aria-hidden="true">03</span>
+      <div class="relative z-10 mx-auto w-full max-w-[1280px] lg:pr-24">
         <h2
           id="career-title"
-          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+          class="section-title reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
         >
           Career
         </h2>
@@ -229,8 +228,8 @@ const work = [
                   </p>
                 </header>
                 <ul class="reveal">
-                  {job.highlights.map((highlight) => (
-                    <li class="border-t hairline py-4 text-[15px] leading-relaxed text-muted first:border-t-0 first:pt-0">
+                  {job.highlights.map((highlight, hi) => (
+                    <li class="border-t hairline py-4 text-[15px] leading-relaxed text-muted first:border-t-0 first:pt-0" style={`--i:${hi}`}>
                       {highlight}
                     </li>
                   ))}
@@ -247,33 +246,34 @@ const work = [
       id="work"
       data-slide="4"
       aria-labelledby="work-title"
-      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+      class="relative overflow-hidden border-b hairline px-5 py-24 md:px-10 md:py-32"
     >
-      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+      <span class="slide-numeral pointer-events-none absolute right-2 top-8 z-0 hidden select-none text-[clamp(6rem,12vw,11rem)] md:block" data-parallax aria-hidden="true">04</span>
+      <div class="relative z-10 mx-auto w-full max-w-[1280px] lg:pr-24">
         <h2
           id="work-title"
-          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+          class="section-title reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
         >
           Selected work
         </h2>
-        <p class="reveal mt-5 max-w-[52ch] text-muted">
+        <p class="reveal mt-5 max-w-[52ch] text-muted" style="--d: 90ms">
           Public repositories, in the order I would talk about them.
         </p>
         <ol class="mt-14 border-t hairline">
           {
             work.map((item, i) => (
-              <li class="reveal border-b hairline">
+              <li class="reveal border-b hairline" style={`--d:${i * 70}ms`}>
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  class="group grid gap-4 py-8 md:grid-cols-[3rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8 md:py-10"
+                  class="work-link group grid gap-4 px-3 py-8 md:grid-cols-[3rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8 md:py-10"
                 >
-                  <span class="num font-mono text-[11px] text-faint">
+                  <span class="work-index num font-mono text-[11px] text-faint">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span class="block">
-                    <span class="block font-display text-[clamp(1.6rem,3.6vw,2.75rem)] font-medium leading-none tracking-[-0.03em] transition-colors group-hover:text-signal">
+                    <span class="work-name block font-display text-[clamp(1.6rem,3.6vw,2.75rem)] font-medium leading-none tracking-[-0.03em] group-hover:text-signal">
                       {item.name}
                     </span>
                     <span class="mt-4 block max-w-[62ch] leading-relaxed text-muted">
@@ -282,7 +282,7 @@ const work = [
                   </span>
                   <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint md:text-right">
                     {item.stack.join(' · ')}
-                    <span class="ml-2 inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">
+                    <span class="work-arrow ml-2 inline-block" aria-hidden="true">
                       ↗
                     </span>
                   </span>
@@ -299,12 +299,13 @@ const work = [
       id="skills"
       data-slide="5"
       aria-labelledby="skills-title"
-      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+      class="relative overflow-hidden border-b hairline px-5 py-24 md:px-10 md:py-32"
     >
-      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+      <span class="slide-numeral pointer-events-none absolute right-2 top-8 z-0 hidden select-none text-[clamp(6rem,12vw,11rem)] md:block" data-parallax aria-hidden="true">05</span>
+      <div class="relative z-10 mx-auto w-full max-w-[1280px] lg:pr-24">
         <h2
           id="skills-title"
-          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+          class="section-title reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
         >
           Skills
         </h2>
@@ -316,8 +317,8 @@ const work = [
                   {group.group}
                 </h3>
                 <ul class="mt-4">
-                  {group.items.map((item) => (
-                    <li class="border-t hairline py-4 font-display text-xl tracking-[-0.02em]">
+                  {group.items.map((item, ii) => (
+                    <li class="skill-item border-t hairline py-4 font-display text-xl tracking-[-0.02em]" style={`--i:${ii}`}>
                       {item}
                     </li>
                   ))}
@@ -334,12 +335,13 @@ const work = [
       id="credentials"
       data-slide="6"
       aria-labelledby="credentials-title"
-      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+      class="relative overflow-hidden border-b hairline px-5 py-24 md:px-10 md:py-32"
     >
-      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+      <span class="slide-numeral pointer-events-none absolute right-2 top-8 z-0 hidden select-none text-[clamp(6rem,12vw,11rem)] md:block" data-parallax aria-hidden="true">06</span>
+      <div class="relative z-10 mx-auto w-full max-w-[1280px] lg:pr-24">
         <h2
           id="credentials-title"
-          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+          class="section-title reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
         >
           Credentials
         </h2>
@@ -384,16 +386,17 @@ const work = [
       <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
         <h2
           id="contact-title"
-          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+          class="section-title reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
         >
           Contact
         </h2>
-        <p class="reveal mt-6 max-w-[44ch] text-lg text-muted">
+        <p class="reveal mt-6 max-w-[44ch] text-lg text-muted" style="--d: 90ms">
           The fastest way to reach me is email. I am also on the usual networks.
         </p>
         <a
           href={`mailto:${profile.mail}`}
-          class="reveal mt-12 inline-block break-all font-display text-[clamp(1.5rem,5.2vw,4rem)] font-medium leading-none tracking-[-0.03em] underline decoration-white/20 underline-offset-8 transition-colors hover:text-signal hover:decoration-signal"
+          class="mail-link reveal mt-12 inline-block break-all font-display text-[clamp(1.5rem,5.2vw,4rem)] font-medium leading-none tracking-[-0.03em] hover:text-signal"
+          style="--d: 180ms"
         >
           {profile.mail}
         </a>
@@ -407,7 +410,7 @@ const work = [
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
-                    class="text-muted underline decoration-white/20 transition-colors hover:text-paper hover:decoration-signal"
+                    class="u-line text-muted transition-colors hover:text-paper"
                   >
                     {link.label}
                   </a>
@@ -435,7 +438,15 @@ const work = [
     const railLinks = Array.from(document.querySelectorAll<HTMLElement>('[data-rail]'));
 
     const setActive = (id: string, index: number) => {
-      if (counter) counter.textContent = String(index + 1).padStart(2, '0');
+      if (counter) {
+        const next = String(index + 1).padStart(2, '0');
+        if (counter.textContent !== next) {
+          counter.textContent = next;
+          counter.classList.remove('counter-flip');
+          void counter.offsetWidth;
+          counter.classList.add('counter-flip');
+        }
+      }
       for (const link of railLinks) {
         link.dataset.active = String(link.dataset.rail === id);
       }
@@ -468,16 +479,36 @@ const work = [
     );
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+    let ticking = false;
+    const updateParallax = () => {
+      ticking = false;
+      if (reduced || parallaxEls.length === 0) return;
+      const mid = window.innerHeight / 2;
+      for (const el of parallaxEls) {
+        const section = el.closest('section');
+        if (!section) continue;
+        const rect = section.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+        const ratio = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - mid) / window.innerHeight));
+        el.style.transform = `translate3d(0, ${(-ratio * 34).toFixed(1)}px, 0)`;
+      }
+    };
+
     const onScroll = () => {
-      if (!progress) return;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      progress.style.transform = `scaleY(${ratio})`;
+      if (progress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        progress.style.transform = `scaleY(${ratio})`;
+      }
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const goTo = (index: number) => {
       const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
       target?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });

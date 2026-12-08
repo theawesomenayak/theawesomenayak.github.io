@@ -46,10 +46,14 @@ stays within `65-75ch` on wide screens.
 
 ### Motion
 
-One authored moment: the hero lines rise out of an overflow mask on load, and
-sections fade up 18px on first intersection. Everything is exponential
-ease-out from an already-visible default, and `prefers-reduced-motion` removes
-both.
+The hero lines rise out of an overflow mask on load; the subtitle, location and
+link row fade up behind them. Sections fade up 18px on first intersection, with
+siblings staggered (work rows, career highlights, skill rows), a signal bar
+growing under each slide title, and outlined slide numerals drifting ±34px
+behind the content as it scrolls. Work rows wash, step their name right and
+lift their arrow on hover; inline links draw a signal underline left to right.
+Everything is exponential ease-out from an already-visible default, gated on
+JS, and `prefers-reduced-motion` removes all of it.
 
 ## Components
 
