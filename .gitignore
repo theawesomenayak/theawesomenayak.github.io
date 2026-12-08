@@ -11,3 +11,15 @@ Thumbs.db
 .env
 .env.local
 *.log
+
+# Node / Astro
+node_modules/
+dist/
+.astro/
+
+# Impeccable runtime
+.impeccable/shots/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/config.local.json

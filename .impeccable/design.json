@@ -1,0 +1,26 @@
+{
+  "name": "The Talk Deck",
+  "mode": "experience",
+  "platform": "web",
+  "tokens": {
+    "color": {
+      "ink": "#0b0c0e",
+      "inkRaised": "#121419",
+      "paper": "#f4f1ea",
+      "muted": "#a19d94",
+      "faint": "#6f6c66",
+      "signal": "#ff5a36"
+    },
+    "font": {
+      "display": "Bricolage Grotesque Variable",
+      "serif": "Literata Variable",
+      "mono": "JetBrains Mono Variable"
+    },
+    "motion": {
+      "ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "heroRise": "900ms",
+      "reveal": "700ms",
+      "revealDistance": "18px"
+    }
+  }
+}

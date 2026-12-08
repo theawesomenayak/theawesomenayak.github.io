@@ -1,0 +1,213 @@
+---
+import profile from '../data/profile.json';
+import '../styles/global.css';
+
+const contact = [
+  { label: profile.mail, href: `mailto:${profile.mail}` },
+  { label: 'github.com/theawesomenayak', href: 'https://github.com/theawesomenayak' },
+  { label: 'linkedin.com/in/theawesomenayak', href: 'https://www.linkedin.com/in/theawesomenayak/' },
+  { label: 'theawesomenayak.github.io', href: 'https://theawesomenayak.github.io' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Siben Nayak · Resume</title>
+    <meta name="description" content="Resume of Siben Nayak, architect, developer, team lead and mentor." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style is:global>
+      @page {
+        size: A4;
+        margin: 16mm 15mm;
+      }
+
+      .resume {
+        background: #f7f5f0;
+        color: #17181b;
+        min-height: 100svh;
+      }
+
+      .resume ::selection {
+        background: #ff5a36;
+        color: #17181b;
+      }
+
+      .resume a {
+        color: inherit;
+        text-decoration-color: #b9b4aa;
+        text-underline-offset: 0.18em;
+      }
+
+      .resume a:hover {
+        text-decoration-color: #ff5a36;
+      }
+
+      .resume h2 {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #b03a20;
+      }
+
+      .resume .rule {
+        border-top: 1px solid #d9d4c9;
+      }
+
+      @media print {
+        body,
+        .resume {
+          background: #fff;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .resume a {
+          text-decoration: none;
+        }
+
+        .break-avoid {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body class="resume font-serif">
+    <div class="mx-auto w-full max-w-[820px] px-5 py-10 md:px-10 md:py-16">
+      <p class="no-print mb-8 font-mono text-[10px] uppercase tracking-[0.18em] text-[#7a766d]">
+        <a href="/">← Back to the deck</a>
+      </p>
+
+      <header class="break-avoid">
+        <h1 class="font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl">Siben Nayak</h1>
+        <p class="mt-2 text-lg text-[#4c4a45]">Architect, developer, team lead and mentor</p>
+        <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7a766d]">
+          Bengaluru, Karnataka, India
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#4c4a45]">
+          {
+            contact.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </header>
+
+      <section class="mt-10 break-avoid">
+        <h2>Summary</h2>
+        <div class="rule mt-2 pt-4">
+          <ul class="space-y-1.5 text-[13.5px] leading-relaxed text-[#3a3934]">
+            {profile.summary.map((line) => <li>{line}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="mt-8 break-avoid">
+        <h2>Objective</h2>
+        <div class="rule mt-2 pt-4">
+          <p class="text-[13.5px] leading-relaxed text-[#3a3934]">{profile.objective}</p>
+        </div>
+      </section>
+
+      <section class="mt-8">
+        <h2>Experience</h2>
+        <div class="rule mt-2">
+          {
+            profile.history.map((job) => (
+              <article class="break-avoid border-b border-[#e2ddd3] py-5">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 class="font-display text-lg font-medium tracking-[-0.01em]">{job.designation}</h3>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7a766d]">{job.duration}</p>
+                </div>
+                <p class="mt-0.5 text-[12.5px] text-[#4c4a45]">
+                  <a href={job.url}>{job.name}</a> · {job.location}
+                </p>
+                <ul class="mt-3 space-y-2.5">
+                  {job.projects.map((project) => (
+                    <li>
+                      <p class="text-[13px] font-medium">{project.name}</p>
+                      <p class="text-[12.5px] leading-relaxed text-[#4c4a45]">{project.description}</p>
+                      <p class="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#8a857b]">
+                        {project.skills.join(' · ')}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="mt-8 break-avoid">
+        <h2>Skills</h2>
+        <div class="rule mt-2 grid gap-x-8 gap-y-2 pt-4 sm:grid-cols-2">
+          {
+            profile.skillset.map((skill) => (
+              <p class="text-[13px]">
+                <span class="font-medium">{skill.name}</span>
+                <span class="text-[#7a766d]"> · {skill.level}</span>
+              </p>
+            ))
+          }
+        </div>
+      </section>
+
+      <div class="mt-8 grid gap-8 sm:grid-cols-2">
+        <section class="break-avoid">
+          <h2>Education</h2>
+          <div class="rule mt-2 pt-4">
+            {
+              profile.education.map((edu) => (
+                <div>
+                  <p class="text-[13px] font-medium">{edu.title}</p>
+                  <p class="text-[12.5px] text-[#4c4a45]">
+                    <a href={edu.url}>{edu.university}</a>
+                  </p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8a857b]">{edu.year}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="break-avoid">
+          <h2>Patents</h2>
+          <div class="rule mt-2 pt-4">
+            {
+              profile.patents.map((patent) => (
+                <div>
+                  <p class="text-[13px] font-medium">{patent.title}</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.1em]">
+                    <a href={patent.url}>View filing ↗</a>
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+
+      <section class="mt-8 break-avoid">
+        <h2>Languages</h2>
+        <div class="rule mt-2 flex flex-wrap gap-x-8 gap-y-1 pt-4">
+          {
+            profile.languages.map((language) => (
+              <p class="text-[12.5px]">
+                <span class="font-medium">{language.name}</span>
+                <span class="text-[#7a766d]"> · {language.type}</span>
+              </p>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

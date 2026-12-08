@@ -1,0 +1,572 @@
+---
+import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
+
+const slides = [
+  { id: 'intro', label: 'Opening' },
+  { id: 'about', label: 'About' },
+  { id: 'career', label: 'Career' },
+  { id: 'work', label: 'Selected work' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'credentials', label: 'Credentials' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const links = [
+  { label: 'GitHub', href: 'https://github.com/theawesomenayak' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/theawesomenayak/' },
+  { label: 'X', href: 'https://twitter.com/theawesomenayak' },
+  { label: 'Email', href: `mailto:${profile.mail}` },
+];
+
+const work = [
+  {
+    name: 'project-phoenix',
+    href: 'https://github.com/theawesomenayak/project-phoenix',
+    desc: 'Multi-module Java 17 sandbox: UID generator, URL shortener, Bloom filter and generative AI experiments.',
+    stack: ['Java 17', 'Maven'],
+  },
+  {
+    name: 'simple-camunda-example',
+    href: 'https://github.com/theawesomenayak/simple-camunda-example',
+    desc: 'Workflow automation and orchestration examples using Camunda and Spring Boot.',
+    stack: ['Java', 'Spring Boot', 'Camunda'],
+  },
+  {
+    name: 'pet-store',
+    href: 'https://github.com/theawesomenayak/pet-store',
+    desc: 'Serverless Pet Store REST API with AWS SAM and DynamoDB.',
+    stack: ['Java 11', 'AWS SAM', 'DynamoDB'],
+  },
+  {
+    name: 'daily-news',
+    href: 'https://github.com/theawesomenayak/daily-news',
+    desc: 'Serverless Daily News API built with AWS Chalice.',
+    stack: ['Python', 'AWS Chalice'],
+  },
+  {
+    name: 'daily-news-java',
+    href: 'https://github.com/theawesomenayak/daily-news-java',
+    desc: 'Serverless Daily News API built with AWS SAM.',
+    stack: ['Java', 'AWS SAM'],
+  },
+  {
+    name: 'ua-identify',
+    href: 'https://github.com/theawesomenayak/ua-identify',
+    desc: 'Lightweight User-Agent parser in Java.',
+    stack: ['Java', 'Gradle'],
+  },
+  {
+    name: 'blog-to-pdf-converter',
+    href: 'https://github.com/theawesomenayak/blog_to_pdf_converter',
+    desc: 'Convert a blog or website into a clean, book-formatted PDF eBook.',
+    stack: ['Python'],
+  },
+];
+
+const levels = ['Expert', 'Advanced', 'Intermediate', 'Beginner'] as const;
+const skillGroups = levels
+  .map((level) => ({ level, items: profile.skillset.filter((s) => s.level === level) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<Base
+  title="Siben Nayak · Architect, developer, team lead"
+  description="Siben Nayak is an architect, developer, team lead and mentor based in Bengaluru, India. Distributed systems, serverless on AWS, and the teams that run them."
+>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-paper focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-ink"
+    >Skip to content</a
+  >
+
+  <header class="no-print fixed inset-x-0 top-0 z-50 border-b hairline bg-ink">
+    <div class="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-5 md:px-10">
+      <a href="#intro" class="font-mono text-[11px] uppercase tracking-[0.22em] text-paper">
+        Siben Nayak
+      </a>
+      <div class="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        <span class="num hidden sm:inline"><span data-counter>01</span> / 07</span>
+        <a href="/resume" class="transition-colors hover:text-paper">Resume ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <nav
+    aria-label="Slides"
+    class="no-print fixed right-8 top-1/2 z-40 hidden -translate-y-1/2 lg:block"
+  >
+    <ol class="flex flex-col gap-4">
+      {
+        slides.map((slide, i) => (
+          <li>
+            <a
+              href={`#${slide.id}`}
+              class="rail-link group flex items-center justify-end gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-faint"
+              data-rail={slide.id}
+            >
+              <span class="opacity-0 transition-opacity group-hover:opacity-100">{slide.label}</span>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="rail-dot h-1.5 w-1.5 rounded-full bg-faint" />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="ml-auto mt-6 h-24 w-px bg-white/10">
+      <div class="progress h-full w-px bg-signal" data-progress></div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- 01 · opening -->
+    <section
+      id="intro"
+      data-slide="1"
+      aria-labelledby="intro-title"
+      class="relative flex min-h-[100svh] flex-col justify-between border-b hairline px-5 pb-8 pt-24 md:px-10 md:pt-28"
+    >
+      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+        <h1
+          id="intro-title"
+          class="font-display font-semibold leading-[0.9] tracking-[-0.035em] text-[clamp(2.9rem,9.4vw,6rem)]"
+        >
+          <span class="hero-line block overflow-hidden"><span style="--delay: 60ms">Siben</span></span>
+          <span class="hero-line block overflow-hidden"
+            ><span class="text-muted" style="--delay: 160ms">Nayak</span></span
+          >
+        </h1>
+        <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-muted md:text-xl">
+          Architect, developer, team lead and mentor. I build distributed systems, ship
+          serverless products on AWS, and help teams do the same.
+        </p>
+        <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+          Bengaluru, India
+        </p>
+      </div>
+
+      <div class="mx-auto flex w-full max-w-[1280px] flex-wrap items-end justify-between gap-6 lg:pr-24">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em]">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-muted underline decoration-white/20 transition-colors hover:text-paper hover:decoration-signal"
+                  target={link.href.startsWith('http') ? '_blank' : undefined}
+                  rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href="#about"
+          class="group flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-faint transition-colors hover:text-paper"
+        >
+          Next slide
+          <span
+            class="inline-block transition-transform group-hover:translate-y-1" aria-hidden="true"
+            >↓</span
+          >
+        </a>
+      </div>
+    </section>
+
+    <!-- 02 · about -->
+    <section
+      id="about"
+      data-slide="2"
+      aria-labelledby="about-title"
+      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+    >
+      <div class="mx-auto grid w-full max-w-[1280px] gap-12 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:pr-24">
+        <h2
+          id="about-title"
+          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+        >
+          About
+        </h2>
+        <div class="max-w-[68ch]">
+          <p class="reveal text-xl leading-relaxed md:text-2xl">
+            I am an architect, developer, team lead and mentor based out of India. I love
+            building new stuff, fixing the broken ones and ensuring I lead my team to success.
+          </p>
+          <ul class="mt-10">
+            {
+              profile.summary.map((line) => (
+                <li class="reveal border-t hairline py-4 text-base leading-relaxed text-muted first:border-t-0 first:pt-0 md:text-lg">
+                  {line}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="reveal mt-12 border hairline p-6 md:p-8">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">
+              What I am looking for
+            </h3>
+            <p class="mt-4 leading-relaxed text-muted">{profile.objective}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · career -->
+    <section
+      id="career"
+      data-slide="3"
+      aria-labelledby="career-title"
+      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+    >
+      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+        <h2
+          id="career-title"
+          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+        >
+          Career
+        </h2>
+        <div class="mt-14">
+          {
+            profile.history.map((job) => (
+              <article class="grid gap-8 border-t hairline py-10 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-14">
+                <header class="reveal">
+                  <h3 class="font-display text-2xl leading-tight tracking-[-0.02em]">
+                    {job.designation}
+                  </h3>
+                  <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                    <a href={job.url} class="transition-colors hover:text-paper" target="_blank" rel="noreferrer">
+                      {job.name}
+                    </a>
+                    {' · '}
+                    {job.location}
+                  </p>
+                  <p class="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
+                    {job.duration}
+                  </p>
+                </header>
+                <div class="reveal">
+                  {
+                    job.projects.map((project) => (
+                      <details class="group border-t hairline py-5 first:border-t-0 first:pt-0">
+                        <summary class="flex items-baseline justify-between gap-6">
+                          <span class="font-serif text-lg leading-snug">{project.name}</span>
+                          <span class="chev shrink-0 font-mono text-sm text-faint" aria-hidden="true">›</span>
+                        </summary>
+                        <p class="mt-3 max-w-[68ch] leading-relaxed text-muted">{project.description}</p>
+                        <p class="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                          {project.roles.join(' · ')} {' / '} {project.skills.join(' · ')}
+                        </p>
+                      </details>
+                    ))
+                  }
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · selected work -->
+    <section
+      id="work"
+      data-slide="4"
+      aria-labelledby="work-title"
+      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+    >
+      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+        <h2
+          id="work-title"
+          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+        >
+          Selected work
+        </h2>
+        <p class="reveal mt-5 max-w-[52ch] text-muted">
+          Public repositories, in the order I would talk about them.
+        </p>
+        <ol class="mt-14 border-t hairline">
+          {
+            work.map((item, i) => (
+              <li class="reveal border-b hairline">
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="group grid gap-4 py-8 md:grid-cols-[3rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8 md:py-10"
+                >
+                  <span class="num font-mono text-[11px] text-faint">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span class="block">
+                    <span class="block font-display text-[clamp(1.6rem,3.6vw,2.75rem)] font-medium leading-none tracking-[-0.03em] transition-colors group-hover:text-signal">
+                      {item.name}
+                    </span>
+                    <span class="mt-4 block max-w-[62ch] leading-relaxed text-muted">
+                      {item.desc}
+                    </span>
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint md:text-right">
+                    {item.stack.join(' · ')}
+                    <span class="ml-2 inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">
+                      ↗
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 · skills -->
+    <section
+      id="skills"
+      data-slide="5"
+      aria-labelledby="skills-title"
+      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+    >
+      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+        <h2
+          id="skills-title"
+          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+        >
+          Skills
+        </h2>
+        <div class="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2">
+          {
+            skillGroups.map((group) => (
+              <section class="reveal">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">
+                  {group.level}
+                </h3>
+                <ul class="mt-4">
+                  {group.items.map((skill) => (
+                    <li class="border-t hairline py-5">
+                      <p class="font-display text-xl tracking-[-0.02em]">{skill.name}</p>
+                      {skill.info && <p class="mt-2 text-sm leading-relaxed text-muted">{skill.info}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · credentials -->
+    <section
+      id="credentials"
+      data-slide="6"
+      aria-labelledby="credentials-title"
+      class="border-b hairline px-5 py-24 md:px-10 md:py-32"
+    >
+      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+        <h2
+          id="credentials-title"
+          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+        >
+          Credentials
+        </h2>
+        <div class="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
+          <section class="reveal">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">Education</h3>
+            {
+              profile.education.map((edu) => (
+                <div class="mt-4 border-t hairline pt-5">
+                  <p class="font-display text-xl leading-snug">{edu.title}</p>
+                  <p class="mt-2 text-muted">
+                    <a href={edu.url} target="_blank" rel="noreferrer" class="hover:text-paper">
+                      {edu.university}
+                    </a>
+                  </p>
+                  <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">{edu.year}</p>
+                </div>
+              ))
+            }
+          </section>
+
+          <section class="reveal">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">Patents</h3>
+            {
+              profile.patents.map((patent) => (
+                <div class="mt-4 border-t hairline pt-5">
+                  <p class="font-display text-xl leading-snug">{patent.title}</p>
+                  <a
+                    href={patent.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="mt-2 inline-block font-mono text-[10px] uppercase tracking-[0.16em] text-muted hover:text-paper"
+                  >
+                    View filing ↗
+                  </a>
+                </div>
+              ))
+            }
+          </section>
+
+          <section class="reveal">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">Languages</h3>
+            <ul class="mt-4">
+              {
+                profile.languages.map((language) => (
+                  <li class="flex items-baseline justify-between gap-4 border-t hairline py-4">
+                    <span class="font-display text-lg">{language.name}</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                      {language.type}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · contact -->
+    <section
+      id="contact"
+      data-slide="7"
+      aria-labelledby="contact-title"
+      class="flex min-h-[100svh] flex-col justify-between px-5 pb-8 pt-24 md:px-10 md:pt-28"
+    >
+      <div class="mx-auto w-full max-w-[1280px] lg:pr-24">
+        <h2
+          id="contact-title"
+          class="reveal font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+        >
+          Contact
+        </h2>
+        <p class="reveal mt-6 max-w-[44ch] text-lg text-muted">
+          The fastest way to reach me is email. I am also on the usual networks.
+        </p>
+        <a
+          href={`mailto:${profile.mail}`}
+          class="reveal mt-12 inline-block break-all font-display text-[clamp(1.5rem,5.2vw,4rem)] font-medium leading-none tracking-[-0.03em] underline decoration-white/20 underline-offset-8 transition-colors hover:text-signal hover:decoration-signal"
+        >
+          {profile.mail}
+        </a>
+        <ul class="reveal mt-12 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em]">
+          {
+            links
+              .filter((link) => link.label !== 'Email')
+              .map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="text-muted underline decoration-white/20 transition-colors hover:text-paper hover:decoration-signal"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </div>
+
+      <footer class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 border-t hairline pt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-faint lg:pr-24">
+        <p>© 2026 Siben Nayak</p>
+        <p>Bengaluru, India</p>
+        <p>End of deck · 07 / 07</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const doc = document.documentElement;
+    doc.classList.add('js');
+
+    const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
+    const counter = document.querySelector<HTMLElement>('[data-counter]');
+    const progress = document.querySelector<HTMLElement>('[data-progress]');
+    const railLinks = Array.from(document.querySelectorAll<HTMLElement>('[data-rail]'));
+
+    const setActive = (id: string, index: number) => {
+      if (counter) counter.textContent = String(index + 1).padStart(2, '0');
+      for (const link of railLinks) {
+        link.dataset.active = String(link.dataset.rail === id);
+      }
+    };
+
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          const index = slides.indexOf(el);
+          if (index === -1) continue;
+          setActive(el.id, index);
+          history.replaceState(null, '', `#${el.id}`);
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+    );
+    slides.forEach((slide) => activeObserver.observe(slide));
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-in');
+          revealObserver.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.05 },
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    const onScroll = () => {
+      if (!progress) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      progress.style.transform = `scaleY(${ratio})`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const goTo = (index: number) => {
+      const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
+      target?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    };
+    const activeIndex = () => {
+      const id = railLinks.find((link) => link.dataset.active === 'true')?.dataset.rail;
+      const index = slides.findIndex((slide) => slide.id === id);
+      return index === -1 ? 0 : index;
+    };
+
+    window.addEventListener('keydown', (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select')) return;
+      switch (event.key) {
+        case 'ArrowDown':
+        case 'PageDown':
+        case 'j':
+          event.preventDefault();
+          goTo(activeIndex() + 1);
+          break;
+        case 'ArrowUp':
+        case 'PageUp':
+        case 'k':
+          event.preventDefault();
+          goTo(activeIndex() - 1);
+          break;
+        case 'Home':
+          event.preventDefault();
+          goTo(0);
+          break;
+        case 'End':
+          event.preventDefault();
+          goTo(slides.length - 1);
+          break;
+      }
+    });
+  </script>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="404 · Slide not found" description="That slide is not in the deck.">
+  <main class="flex min-h-[100svh] flex-col justify-between px-5 pb-8 pt-24 md:px-10 md:pt-28">
+    <div class="mx-auto w-full max-w-[1280px]">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">404</p>
+      <h1 class="mt-6 font-display text-[clamp(2.6rem,8vw,5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+        Slide not found.
+      </h1>
+      <p class="mt-6 max-w-[44ch] text-lg text-muted">
+        That page is not in the deck. The opening slide is a good place to start again.
+      </p>
+      <a
+        href="/"
+        class="mt-10 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper underline decoration-white/20 transition-colors hover:decoration-signal"
+      >
+        Back to slide 01 <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <footer class="mx-auto w-full max-w-[1280px] border-t hairline pt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+      Siben Nayak · End of deck
+    </footer>
+  </main>
+</Base>
