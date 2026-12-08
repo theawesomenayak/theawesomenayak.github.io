@@ -64,15 +64,11 @@ const work = [
   },
 ];
 
-const levels = ['Expert', 'Advanced', 'Intermediate', 'Beginner'] as const;
-const skillGroups = levels
-  .map((level) => ({ level, items: profile.skillset.filter((s) => s.level === level) }))
-  .filter((g) => g.items.length > 0);
 ---
 
 <Base
-  title="Siben Nayak · Architect, developer, team lead"
-  description="Siben Nayak is an architect, developer, team lead and mentor based in Bengaluru, India. Distributed systems, serverless on AWS, and the teams that run them."
+  title="Siben Nayak · Technical leader, architect, mentor"
+  description="Siben Nayak is a technical leader, architect and mentor based in Bengaluru, India, with 15+ years building large-scale distributed systems and the teams that run them."
 >
   <a
     href="#main"
@@ -137,11 +133,10 @@ const skillGroups = levels
           >
         </h1>
         <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-muted md:text-xl">
-          Architect, developer, team lead and mentor. I build distributed systems, ship
-          serverless products on AWS, and help teams do the same.
+          {profile.headline}. {profile.focus}
         </p>
         <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
-          Bengaluru, India
+          {profile.location}
         </p>
       </div>
 
@@ -191,23 +186,14 @@ const skillGroups = levels
         </h2>
         <div class="max-w-[68ch]">
           <p class="reveal text-xl leading-relaxed md:text-2xl">
-            I am an architect, developer, team lead and mentor based out of India. I love
-            building new stuff, fixing the broken ones and ensuring I lead my team to success.
+            {profile.summary}
           </p>
-          <ul class="mt-10">
-            {
-              profile.summary.map((line) => (
-                <li class="reveal border-t hairline py-4 text-base leading-relaxed text-muted first:border-t-0 first:pt-0 md:text-lg">
-                  {line}
-                </li>
-              ))
-            }
-          </ul>
+          <p class="reveal mt-8 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+            15+ years · 4 patents · Bengaluru · M.Tech Data Science (ongoing)
+          </p>
           <div class="reveal mt-12 border hairline p-6 md:p-8">
-            <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">
-              What I am looking for
-            </h3>
-            <p class="mt-4 leading-relaxed text-muted">{profile.objective}</p>
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">Focus</h3>
+            <p class="mt-4 leading-relaxed text-muted">{profile.focus}</p>
           </div>
         </div>
       </div>
@@ -229,39 +215,26 @@ const skillGroups = levels
         </h2>
         <div class="mt-14">
           {
-            profile.history.map((job) => (
+            profile.experience.map((job) => (
               <article class="grid gap-8 border-t hairline py-10 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-14">
                 <header class="reveal">
                   <h3 class="font-display text-2xl leading-tight tracking-[-0.02em]">
-                    {job.designation}
+                    {job.role}
                   </h3>
                   <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                    <a href={job.url} class="transition-colors hover:text-paper" target="_blank" rel="noreferrer">
-                      {job.name}
-                    </a>
-                    {' · '}
-                    {job.location}
+                    {job.company} {' · '} {job.location}
                   </p>
                   <p class="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
-                    {job.duration}
+                    {job.period}
                   </p>
                 </header>
-                <div class="reveal">
-                  {
-                    job.projects.map((project) => (
-                      <details class="group border-t hairline py-5 first:border-t-0 first:pt-0">
-                        <summary class="flex items-baseline justify-between gap-6">
-                          <span class="font-serif text-lg leading-snug">{project.name}</span>
-                          <span class="chev shrink-0 font-mono text-sm text-faint" aria-hidden="true">›</span>
-                        </summary>
-                        <p class="mt-3 max-w-[68ch] leading-relaxed text-muted">{project.description}</p>
-                        <p class="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                          {project.roles.join(' · ')} {' / '} {project.skills.join(' · ')}
-                        </p>
-                      </details>
-                    ))
-                  }
-                </div>
+                <ul class="reveal">
+                  {job.highlights.map((highlight) => (
+                    <li class="border-t hairline py-4 text-[15px] leading-relaxed text-muted first:border-t-0 first:pt-0">
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))
           }
@@ -337,16 +310,15 @@ const skillGroups = levels
         </h2>
         <div class="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2">
           {
-            skillGroups.map((group) => (
+            profile.skills.map((group) => (
               <section class="reveal">
                 <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">
-                  {group.level}
+                  {group.group}
                 </h3>
                 <ul class="mt-4">
-                  {group.items.map((skill) => (
-                    <li class="border-t hairline py-5">
-                      <p class="font-display text-xl tracking-[-0.02em]">{skill.name}</p>
-                      {skill.info && <p class="mt-2 text-sm leading-relaxed text-muted">{skill.info}</p>}
+                  {group.items.map((item) => (
+                    <li class="border-t hairline py-4 font-display text-xl tracking-[-0.02em]">
+                      {item}
                     </li>
                   ))}
                 </ul>
@@ -371,19 +343,18 @@ const skillGroups = levels
         >
           Credentials
         </h2>
-        <div class="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
+        <div class="mt-14 grid gap-12 md:grid-cols-2 md:gap-10">
           <section class="reveal">
             <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">Education</h3>
             {
               profile.education.map((edu) => (
                 <div class="mt-4 border-t hairline pt-5">
-                  <p class="font-display text-xl leading-snug">{edu.title}</p>
-                  <p class="mt-2 text-muted">
-                    <a href={edu.url} target="_blank" rel="noreferrer" class="hover:text-paper">
-                      {edu.university}
-                    </a>
+                  <p class="font-display text-xl leading-snug">{edu.degree}</p>
+                  <p class="mt-2 text-muted">{edu.school}</p>
+                  <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                    {edu.location} {' · '} {edu.period}
+                    {edu.detail ? ` · ${edu.detail}` : ''}
                   </p>
-                  <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">{edu.year}</p>
                 </div>
               ))
             }
@@ -394,34 +365,10 @@ const skillGroups = levels
             {
               profile.patents.map((patent) => (
                 <div class="mt-4 border-t hairline pt-5">
-                  <p class="font-display text-xl leading-snug">{patent.title}</p>
-                  <a
-                    href={patent.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="mt-2 inline-block font-mono text-[10px] uppercase tracking-[0.16em] text-muted hover:text-paper"
-                  >
-                    View filing ↗
-                  </a>
+                  <p class="font-display text-xl leading-snug">{patent}</p>
                 </div>
               ))
             }
-          </section>
-
-          <section class="reveal">
-            <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">Languages</h3>
-            <ul class="mt-4">
-              {
-                profile.languages.map((language) => (
-                  <li class="flex items-baseline justify-between gap-4 border-t hairline py-4">
-                    <span class="font-display text-lg">{language.name}</span>
-                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
-                      {language.type}
-                    </span>
-                  </li>
-                ))
-              }
-            </ul>
           </section>
         </div>
       </div>

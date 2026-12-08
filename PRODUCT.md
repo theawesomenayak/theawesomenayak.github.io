@@ -42,14 +42,13 @@ arrive from social links and search. The repository also holds the assets
 
 - Single-page experience: summary, objective, career history, experience,
   skills, languages, education, patents, contact links.
-- The user chose **redesign only**: preserve the existing resume content. Fix
-  links and facts that can be verified, do not rewrite the career story.
+- The user chose **redesign only**: preserve the existing resume content.
+  The content was later refreshed from the owner's 2026 resume (DOCX supplied
+  in-session), which supersedes the 2016-era JSON.
 - Must deploy on GitHub Pages with `https`.
 - Astro + Tailwind, static output, minimal client-side JavaScript.
-- Known content drift: the source JSON still links to `sibennayak.github.io`,
-  a Google+ profile, the 2016-era Intel "Present" role, and an old LinkedIn
-  URL. These are recorded, not silently rewritten. Location: GitHub says
-  Bengaluru, LinkedIn's public card says Greater Hyderabad Area; unresolved.
+- Location: the 2026 resume says Bangalore/Bengaluru, which the site uses.
+  LinkedIn's public card still shows Greater Hyderabad Area.
 
 ## Brand Commitments
 

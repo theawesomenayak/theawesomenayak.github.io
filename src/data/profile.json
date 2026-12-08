@@ -1,190 +1,116 @@
 {
-    "name": "Siben Nayak",
-
-    "role": "{Java ~ Web} Full-stack Developer",
-
-    "mail": "siben.nayak@gmail.com",
-
-    "site": "https://sibennayak.github.io",
-
-    "location": "Bengaluru, Karnataka, India",
-
-    "links": [{
-        "url": "https://github.com/sibennayak",
-        "icon": "fa-github"
-    }, {
-        "url": "https://www.linkedin.com/in/siben-nayak",
-        "icon": "fa-linkedin"
-    }, {
-        "url": "https://plus.google.com/102680720620903375780",
-        "icon": "fa-google-plus"
-    }, {
-        "url": "https://www.hackerearth.com/@siben",
-        "icon": "fa-hacker-news"
-    }],
-
-    "summary": ["An honest, diligent and hard-working professional with over 6.5 years of experience.",
-        "Constantly praised by supervisors for my analytical skills and aptitude for learning.",
-        "Demonstrated ability to quickly grasp new concepts and adapt to changing work environments.",
-        "Always been zealous to learn new technologies and face new challenges.",
-        "My performance has been consistently on the higher side of the graph. I have consistently been a top performer over the years.",
-        "A good team player and have always kept the common objective of the team before my own."
-    ],
-
-    "objective": "I am currently looking for a position in an organization that offers a greater challenge, increased benefits, and the opportunity to explore my advanced technical aptitude and skills to help the organization advance efficiently and productively.",
-
-    "history": [{
-        "name": "Intel Corporation",
-        "url": "http://www.intel.in/",
-        "designation": "Senior Software Development Engineer",
-        "location": "Bengaluru, Karnataka",
-        "duration": "October 2015 – Present",
-        "projects": [{
-            "name": "Cloud Security Reporter",
-            "roles": ["UI Developer", "Backend Engineer"],
-            "type": "java",
-            "skills": ["J2EE", "REST", "Kafka", "Spark", "ElasticSearch", "Presto", "SQL"],
-            "description": "A cloud based reporting solution with extensive features that help customers identify and analyze a broad range of data collected from their network devices and McAfee products. Loading real-time log data hooked up with Kafka and Spark into ElasticSearch storage engines and displaying them on interactive dashboards using RESTful services."
-        }, {
-            "name": "CSI Automation Framework",
-            "roles": ["Automation Engineer"],
-            "type": "node",
-            "skills": ["JavaScript", "Selenium", "Jasmine", "Protractor", "NodeJS"],
-            "description": "A JavaScript based UI Automation Framework built around NodeJS/Jasmine/Protractor. Involved in creating product specific extensions and publishing them to the central node repository to be used by the various product teams for automating their UI."
-        }]
-    }, {
-        "name": "Tata Consultancy Services",
-        "url": "http://www.tcs.com/",
-        "designation": "IT Analyst",
-        "location": "Bhubaneshwar, Odisha",
-        "duration": "August 2010 – September 2015",
-        "projects": [{
-            "name": "Test Automation Framework",
-            "roles": ["Automation Engineer"],
-            "type": "devops",
-            "skills": ["Selenium", "Sikuli", "Flex", "JUnit", "Jenkins"],
-            "description": "Designing a framework and a set of APIs using Selenium and Sikuli and converting the manual test cases in the regression suite to automated test cases. Integrated the entire process with Jenkins and configured a complete clean room CI build environment."
-        }, {
-            "name": "Patent Portfolio Visualization",
-            "roles": ["UI Developer", "Backend Engineer"],
-            "type": "html",
-            "skills": ["HTML5", "JavaScript", "D3.js", "J2EE", "SQL"],
-            "description": "A data visualization portal designed to showcase the patent portfolio of TCS in various graphical representations along with the patents of other key players in the market. The infographics would help the various business units inside the organization to evaluate the strength of Intellectual Properties in their unit and the value of their investments. "
-        }, {
-            "name": "Claim Parse Automation",
-            "roles": ["Backend Engineer"],
-            "type": "java",
-            "skills": ["J2EE", "Spring", "Apache Lucene", "Tesseract OCR", "SQL"],
-            "description": "An advanced OCR tool to collect and parse patent publication documents in order to identify the claims and determine their strength. The tool made use of open source OCR, text based indexing and language processing techniques to deliver a robust solution to handle any type of document."
-        }, {
-            "name": "Collaborative Invention Mining",
-            "roles": ["UI Developer"],
-            "type": "flash",
-            "skills": ["Flex", "J2EE", "SQL"],
-            "description": "A social platform within the organization to collaboratively brainstorm on ideas by associates in order to enhance and strengthen them so that they can be filed as a patent. "
-        }, {
-            "name": "Patent, Trademark and Copyright",
-            "roles": ["Backend Engineer"],
-            "type": "java",
-            "skills": ["J2EE", "SQL"],
-            "description": "A web portal to create and manage various IP related assets of the organization such as patents, trademarks and copyrights. It had the ability to interact with both internal associates as well as external law firms to ensure smooth workflow during the entire process of IP lifecycle. "
-        }, {
-            "name": "Partner Portal Administration and Management",
-            "roles": ["UI Developer", "Backend Engineer"],
-            "type": "java",
-            "skills": ["J2EE", "Spring", "JSF", "SQL", "Velocity"],
-            "description": "A web portal to manage various aspects of partners of LoyaltyOne which included Offer Management, location Management, Issuer Management, Postings and Audit Management. "
-        }, {
-            "name": "Currency Engine for LoyaltyOne",
-            "roles": ["Backend Engineer"],
-            "type": "java",
-            "skills": ["J2EE", "SQL"],
-            "description": "A generic template based rule engine to handle complex business rules in a well-defined and configurable workflow mechanism. A loyalty solution developed for Loyalty One, Canada to migrate their existing system of customer reward management."
-        }]
-    }],
-
-    "experience": [{
-        "designation": "Senior Software Development Engineer",
-        "company": "Intel Corporation",
-        "duration": "October 2015 - Present"
-    }, {
-        "designation": "IT Analyst",
-        "company": "Tata Consultancy Services",
-        "duration": "August 2014 - September 2015"
-    }, {
-        "designation": "Systems Engineer",
-        "company": "Tata Consultancy Services",
-        "duration": "August 2012 - July 2014"
-    }, {
-        "designation": "Assistant Systems Engineer",
-        "company": "Tata Consultancy Services",
-        "duration": "August 2010 - July 2012"
-    }],
-
-    "skillset": [{
-        "name": "Java/J2EE",
-        "level": "Expert",
-        "percentage": "95",
-        "info": "Over 6 years of experience in multiple Java projects"
-    }, {
-        "name": "HTML5/CSS3/JavaScript",
-        "level": "Advanced",
-        "percentage": "90",
-        "info": ""
-    }, {
-        "name": "NodeJS/AngularJS/jQuery",
-        "level": "Advanced",
-        "percentage": "75",
-        "info": ""
-    }, {
-        "name": "Spring",
-        "level": "Intermediate",
-        "percentage": "50",
-        "info": ""
-    }, {
-        "name": "Android/Ionic/Cordova",
-        "level": "Beginner",
-        "percentage": "10",
-        "info": ""
-    }],
-
-    "languages": [{
-        "name": "English",
-        "type": "Native Speaker",
-        "fluency": 5
-    }, {
-        "name": "Hindi",
-        "type": "Native Speaker",
-        "fluency": 5
-    }, {
-        "name": "Odiya",
-        "type": "Native Speaker",
-        "fluency": 5
-    }, {
-        "name": "Tamil",
-        "type": "Limited Working",
-        "fluency": 2
-    }, {
-        "name": "Kannada",
-        "type": "Limited Working",
-        "fluency": 2
-    }],
-
-    "education": [{
-        "title": "B.Tech Computer Science & Engineering",
-        "university": "College of Engineering & Technology",
-        "url": "https://en.wikipedia.org/wiki/College_of_Engineering_and_Technology,_Bhubaneswar",
-        "year": "2006-2010"
-    }],
-
-    "patents": [{
-        "title": "System and method for validation and conversion of electronic data",
-        "url": "http://www.google.com/patents/CA2829985A1"
-    }],
-
-    "testimonials": [{
-        "quote": "Siben is an excellent software engineer and he is passionate about what he does. You can totally count on him to deliver your projects!",
-        "name": "Anonymous",
-        "organization": "Organization"
-    }]
+  "name": "Siben Nayak",
+  "headline": "Technical leader · Architect · Mentor",
+  "mail": "siben.nayak@gmail.com",
+  "location": "Bengaluru, India",
+  "summary": "A seasoned technical leader with 15+ years of experience leading diverse teams and delivering complex, large-scale systems and products. My ability to quickly grasp new concepts, adapt to changing environments, and lead by example has helped me deliver a multitude of projects, both as an individual contributor and as a leader. I am the natural go-to person in all my teams, and I have successfully mentored many engineers to help them grow in their careers.",
+  "focus": "Agentic AI, system architecture, large-scale distributed systems on AWS, and building the teams that run them.",
+  "experience": [
+    {
+      "company": "Stripe",
+      "role": "Staff Software Engineer",
+      "location": "Bangalore, IN",
+      "period": "August 2025 – August 2026",
+      "highlights": [
+        "Led the Support Experiences India team to define and deliver industry-leading support experiences for both the self-serve and enterprise cohorts of Stripe users.",
+        "Drove Stripe's Support as a Service (SUAAS) project to enable fully managed support operations for Stripe merchants."
+      ]
+    },
+    {
+      "company": "Intuit",
+      "role": "Senior Staff Software Engineer",
+      "location": "Bangalore, IN",
+      "period": "April 2020 – August 2025",
+      "highlights": [
+        "Led 3 teams with 40+ engineers, driving the development of core foundational and AI capabilities across Intuit, and contributing to global launches and mergers & acquisitions.",
+        "QuickBooks AI: built the next generation of autonomous, multi-agent Generative AI platform for QuickBooks customers, helping them generate ~30% more profit and save ~80% time and effort.",
+        "Task Management L1: established a new task lifecycle management capability for 20+ capabilities handling ~50 million tasks monthly; led the modernization from a legacy service, migrating 500M+ records and 50+ clients.",
+        "Backup & Restore L2: re-architected and scaled the system to support 200K customers (up from 16K) at no additional cost, achieving >90% data freshness.",
+        "Spreadsheet Sync & Batch L2: developed scalable batch actions and spreadsheet integrations (Excel, Google Sheets) for 8+ capabilities, enabling bulk transactions at scale.",
+        "Mid-market Readiness: ensured 25+ capabilities were scalable and performant for mid-market customers globally, leading to successful launches in Canada, the UK and Australia.",
+        "QBO Advanced Global Expansion: led the initiative end to end, creating the strategy, building a team, and launching QBO Advanced in Canada, Australia and the UK for millions of small and medium businesses.",
+        "Data Dear Acquisition & Integration: led the tech team and collaborated with 8+ other teams to acquire and integrate Data Dear, achieving full migration within 6 months.",
+        "Standardized Observability SDK: developed an SDK used to monitor multiple capabilities, handling 1M+ telemetry events daily without incidents."
+      ]
+    },
+    {
+      "company": "Amazon",
+      "role": "Software Development Engineer - II",
+      "location": "Hyderabad, IN",
+      "period": "July 2017 – March 2020",
+      "highlights": [
+        "Designed and built a new Order Management System enabling 12 use cases for third-party partners, including prepaid recharges and bill payments on Amazon, processing nearly 1 million orders daily on Amazon India.",
+        "Led the acquisition, merger and technical onboarding of Tapzo into Amazon India, designing and building the first system on Amazon that translates external Tapzo orders into Amazon orders; launched Flights, Bus, Movies and Train bookings.",
+        "Designed and developed a runtime-configuration management engine used across multiple team services, which also powers a self-service incident management system that proactively identifies external partner outages.",
+        "Scoped and planned a multi-person-month project to launch Digital Gold on Amazon, designed and developed key components while leading a team of 8 engineers, and delivered it to over 10,000 beta customers."
+      ]
+    },
+    {
+      "company": "Intel Security",
+      "role": "Senior Software Development Engineer",
+      "location": "Bangalore, IN",
+      "period": "October 2015 – July 2017",
+      "highlights": [
+        "Hybrid Reporting Solution: bridged on-premise and cloud reporting tools, giving customers a seamless experience across security solutions and networks.",
+        "Cloud-based Reporting Solution: empowered 100,000+ customers to analyze data from network devices and McAfee products, using Kafka, Spark and Elasticsearch to deliver real-time logs with 300% less latency.",
+        "JavaScript UI Automation Framework: built a reusable framework with Node.js, Jasmine and Protractor that reduced manual testing effort by 75% for 8+ teams."
+      ]
+    },
+    {
+      "company": "Tata Consultancy Services",
+      "role": "IT Analyst",
+      "location": "Bhubaneswar, IN",
+      "period": "August 2010 – October 2015",
+      "highlights": [
+        "Built an in-house collaboration portal to create and manage the full lifecycle of Intellectual Property assets, letting stakeholders brainstorm on ideas and strengthen them into patent filings.",
+        "Built a data-visualization portal showcasing the TCS patent portfolio in graphical form alongside other key players in the market.",
+        "Built an advanced OCR tool with text-based indexing and NLP to collect, parse and identify patent claims and determine their strength.",
+        "Built a loyalty solution for Loyalty One, Canada, covering offers, locations, issuers, postings and audit management for more than 300K customers.",
+        "Built an automation testing framework, automated the regression suite, integrated it with Jenkins, and configured a clean-room CI build environment with a 5× reduction in the deployment lifecycle."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Birla Institute of Technology and Science",
+      "degree": "Master of Technology (Data Science)",
+      "location": "WILP, IN",
+      "period": "May 2023 – Ongoing"
+    },
+    {
+      "school": "College of Engineering & Technology, Bhubaneswar",
+      "degree": "Bachelor of Technology (Computer Science & Engineering)",
+      "detail": "GPA: 8.45/10",
+      "location": "Bhubaneswar, IN",
+      "period": "June 2010"
+    }
+  ],
+  "skills": [
+    {
+      "group": "AI & Data",
+      "items": ["Agentic AI", "Generative AI", "Machine Learning"]
+    },
+    {
+      "group": "Architecture",
+      "items": ["System architecture and design", "Large-scale distributed systems", "Cloud computing (AWS)"]
+    },
+    {
+      "group": "Leadership",
+      "items": ["Project planning, estimation & management", "Coaching & mentoring"]
+    },
+    {
+      "group": "Languages & Data",
+      "items": ["Java", "Spring Boot", "Python", "JavaScript", "Terraform", "MySQL", "PostgreSQL"]
+    },
+    {
+      "group": "Platforms & Tooling",
+      "items": ["Docker", "Kubernetes", "Maven", "Gradle", "Jenkins", "Data Lake"]
+    }
+  ],
+  "patents": [
+    "Methods and Systems for building Custom Automation Workflows to integrate multiple applications",
+    "Methods and Systems for Workflow Automation",
+    "Orchestration Layer for User Defined Automation Workflows",
+    "System and Method for Validation and Conversion of Electronic Data"
+  ]
 }
